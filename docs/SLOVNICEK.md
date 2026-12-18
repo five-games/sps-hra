@@ -150,6 +150,10 @@ Vysvětlení slov, která se v projektu pořád opakují. Řazeno podle témat. 
 
 **Billboard**: 2D obrázek ve 3D světě, který se vždycky natočí čelem k hráči. Levný způsob, jak zobrazit postavu bez 3D modelu.
 
+**Checkpoint**: Uložené místo ve hře. Když hráč umře, pokračuje odsud, a ne od úplného začátku.
+
+**Cooldown**: Doba, po kterou něco nejde znovu použít nebo kdy postava „odpočívá“. U nás třeba učitel, kterého hráč trefil, na chvíli nic nedělá.
+
 **Mockup**: Obrázek, jak bude něco (např. UI) vypadat, nakreslený dřív, než se to začne programovat.
 
 ---

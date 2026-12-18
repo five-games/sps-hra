@@ -1,6 +1,6 @@
 # Herní design (gameplay)
 
-> 📝 **Stav: návrh (Jonáš).** Ještě to probereme s Vítkem. Co není rozhodnuté, je v kapitole [8. Otevřené otázky](#8-otevřené-otázky). Až se na něčem domluvíme, přepíšeme to sem, aby tenhle dokument vždycky popisoval **aktuální** verzi hry.
+> 📝 **Stav: návrh (Jonáš).** Ještě to probereme s Vítkem. Co už je rozhodnuté a co ještě ne, je v kapitole [8. Rozhodnutí a otevřené otázky](#8-rozhodnutí-a-otevřené-otázky). Až se na něčem domluvíme, přepíšeme to sem, aby tenhle dokument vždycky popisoval **aktuální** verzi hry.
 
 ---
 
@@ -14,7 +14,8 @@ Je pozdě v noci. Student stojí v parku před **naší školou** a zjistí, že
 | **Místo** | Naše skutečná škola v noci + park před ní. Víc pater, šatny, kabinety, tělocvična, třídy. |
 | **Cíl** | Dojít do své třídy v nejvyšším patře pro **ISIC**, najít **klíče k východu** a utéct ze školy. |
 | **Nepřátelé** | **Učitelé.** Hlavní je **Jirka Vyhořelý** (píská). Další učitelé mají **každý jinou schopnost**, jak hráči ublížit. |
-| **Hráč má** | **Baterku**, **zbraň** s malým počtem nábojů, **zdraví**, **peníze** (na automaty) a klíče. |
+| **Hráč má** | **Baterku** (nevybíjí se), **zbraň** s malým počtem nábojů (učitele na chvíli vyřadí), **zdraví**, **peníze** (na automaty) a klíče. |
+| **Smrt** | Hra pokračuje od posledního **checkpointu**. |
 | **Inspirace** | Pískající učitel jako v *Baldi's Basics*. Atmosféra *Vietcong* (katakomby), UI *Hobo: Tough Life*. Viz [kapitola 6](#6-artstyle). |
 
 ---
@@ -38,8 +39,8 @@ Prolog hráče naučí ovládání a dá mu baterku a zbraň. Ještě ho tu nic 
 | # | Kde | Co se stane | Co to potřebuje naprogramovat |
 |---|---|---|---|
 | 6 | **Temná tělocvična** na druhé straně školy | Hráč se probudí, má **baterku a zbraň**. Odtud začíná skutečná hra. | Přesun hráče do jiné mapy se zachováním inventáře |
-| 7–8 | **Chodby, schodiště, místnosti, patro po patru** | Hráč postupuje nahoru. **Řeší hádanky**, **sbírá klíče** a odemyká dveře. **Učitelé** ho hledají, každý s jinou schopností. | Víc pater, klíče a zamčené dveře, hádanky, nepřátelé (stavový automat + schopnosti), zdraví, smrt |
-| 9 | **Chodby** | Na chodbách stojí **automaty**. Za **peníze** hráče **vyléčí**. | Peníze, automat (interakce → odečíst peníze → přidat zdraví) |
+| 7–8 | **Chodby, schodiště, místnosti, patro po patru** | Hráč postupuje nahoru. Aby se dostal **do dalšího patra, úrovně nebo místnosti**, musí **vyřešit hádanku**. **Sbírá klíče** a odemyká dveře, **sbírá peníze** (ve skříních, v místnostech, na zemi). **Učitelé** ho hledají, každý s jinou schopností. | Víc pater, klíče a zamčené dveře, hádanky, nepřátelé (stavový automat + schopnosti), zdraví, smrt |
+| 9 | **Chodby** | Na chodbách stojí **automaty**. Za **peníze** hráče **vyléčí**. Když hráč umře, začne od posledního **checkpointu**. | Peníze, automat (interakce → odečíst peníze → přidat zdraví), checkpointy |
 | 10 | **Jeho třída v nejvyšším patře** | Najde **ISIC** a pak **klíče od východu**. Musí se dostat k východu. | Cílové předměty, podmínka „mám ISIC + klíče“ |
 | konec | **Východ** | Hráč se dostane ven, **hra končí** (výhra). | Konec hry, závěrečná obrazovka |
 
@@ -62,13 +63,15 @@ Student naší školy. Žádné speciální schopnosti. Spoléhá na baterku, op
 Každý učitel má **jinou schopnost, jak hráči ublížit**. Konkrétní učitele a schopnosti ještě vymyslíme. Jen pro inspiraci, **nic z toho není rozhodnuté**:
 
 - učitel, který **slyší i obyčejnou chůzi** (hráč se musí plížit),
-- učitel, který **vybíjí baterku** nebo **zhasíná světla**, když je blízko,
+- učitel, který **zhasíná světla** na chodbě, když je blízko,
 - učitel, který je **rychlý, ale ve tmě nevidí** (pomůže zhasnout baterku),
 - učitel, který **zamyká dveře** a mění cestu.
 
 ### Učitel Sedý
 
 V prologu se objevuje jeho **kabinet**, kde hráč najde zbraň. Jestli bude ve hře i jako postava, je otevřená otázka.
+
+> Jména učitelů ve hře jsou **pozměněná** (smyšlená), nejsou to skutečná jména.
 
 ### Jak budou učitelé fungovat (technicky)
 
@@ -90,6 +93,7 @@ Všichni učitelé budou mít **stejný základ**, stavový automat:
 - **Slyší**: hráč vydal zvuk (běh, výstřel, bouchnutí skříňkou), učitel jde na místo, odkud zvuk přišel.
 - **Pronásleduje**: vidí hráče a jde za ním. Když ho delší dobu nevidí, vrátí se k bloudění.
 - **Útočí**: je u hráče a ublíží mu, a to **podle své schopnosti**.
+- **Vyřazený (cooldown)**: hráč ho trefil ze zbraně. Na **určitou dobu** nic nedělá (délku doladíme při vývoji), pak se vrátí k bloudění.
 
 Různí učitelé se budou lišit **parametry** (rychlost, jak daleko slyší a vidí, kolik ubírají) a **schopností**. Díky tomu bude nový učitel hlavně **obsah** (nastavení + model + zvuky), a ne pokaždé nový systém. Viz [kapitola 7](#7-rozsah-a-milníky).
 
@@ -104,16 +108,17 @@ Různí učitelé se budou lišit **parametry** (rychlost, jak daleko slyší a 
 | **Pohyb** | FPS kamera, WASD + myš, chůze / běh | Běh dělá hluk, ten učitelé slyší. |
 | **Interakce** | Klávesa „použít“ (např. `E`) na věc před hráčem: otevřít skříňku nebo dveře, sebrat předmět, použít automat | Jeden obecný systém pro všechno, na co jde kliknout. |
 | **Inventář** | Baterka, zbraň, náboje, klíče, peníze, ISIC | Zobrazený v UI (viz kapitola 6). |
-| **Baterka** | Spotlight z pozice kamery, zapnout / vypnout | Hlavní zdroj světla. Vybíjí se? → otevřená otázka. |
-| **Zbraň** | Málo nábojů, střelba dělá hluk | Co dělá s učiteli? → otevřená otázka. |
-| **Zdraví** | Učitelé ubírají zdraví, na nule hráč umírá | Co po smrti? → otevřená otázka. |
-| **Peníze a automaty** | Automaty na chodbách vyléčí za peníze | Kde hráč bere peníze? → otevřená otázka. |
+| **Baterka** | Spotlight z pozice kamery, zapnout / vypnout | Hlavní zdroj světla. **Nevybíjí se.** |
+| **Zbraň** | Málo nábojů, střelba dělá hluk | Zásah dá učiteli **cooldown**: na určitou dobu ho vyřadí (délku doladíme při vývoji). Kde se berou náboje? → otevřená otázka. |
+| **Zdraví** | Učitelé ubírají zdraví, na nule hráč umírá | Po smrti hra pokračuje od posledního checkpointu. |
+| **Checkpointy** | Uložené místo a stav hráče (inventář, peníze…), odkud se pokračuje po smrti | Kde přesně budou? → otevřená otázka. |
+| **Peníze a automaty** | Hráč nachází peníze **ve skříních, v místnostech a na zemi**. Automaty na chodbách za ně vyléčí. | Kolik stojí léčení, doladíme při vývoji. |
 | **Klíče a dveře** | Zamčené dveře se otevřou správným klíčem | Hlavní způsob, jak řídit cestu hráče školou. |
-| **Hádanky** | Cestou je potřeba vyřešit hádanky | Jaké? → otevřená otázka. |
+| **Hádanky** | Hádanku je potřeba vyřešit **při vstupu do dalšího patra, úrovně nebo místnosti** | Fungují jako „zámek“ na cestě dál. Jaké konkrétně? → otevřená otázka. |
 | **Patra** | Škola má víc pater, hráč jde po schodech | Každé patro = jedna mapa (PNG). Schody = přechod na jinou mapu. |
 | **Skriptované události** | Na určitém místě nebo po určité akci se něco stane (pískání, omráčení, přesun do tělocvičny) | Spouštěče („trigger“) na políčkách mapy. |
 | **Učitelé (nepřátelé)** | Stavový automat + schopnost | Viz kapitola 3. |
-| **Konec hry** | Výhra = útěk s ISICem. Prohra = smrt. | Závěrečná obrazovka, menu. |
+| **Konec hry** | Výhra = útěk s ISICem. Smrt = návrat na checkpoint. | Závěrečná obrazovka, menu. |
 
 ---
 
@@ -152,7 +157,6 @@ Co má UI ukazovat (návrh):
 - **zdraví**,
 - **náboje**,
 - **peníze**,
-- stav **baterky** (pokud se bude vybíjet),
 - **inventář** (klíče, ISIC…),
 - nápověda k interakci („E – otevřít skříňku“).
 
@@ -168,7 +172,7 @@ Hra je teď **větší** než původní plán: víc pater, víc učitelů, háda
 |---|---|
 | **M1 Bludiště** | Jedno patro z PNG, chození, kolize. |
 | **M2 PS2 look** | Tma, mlha, baterka, artstyle. |
-| **M3 Vertical slice** | **Celý příběh ve zkrácené verzi, každý systém aspoň jednou:** park → šatna (baterka) → kabinet (zbraň) → pískání a omráčení → tělocvična → **1 patro nahoru** s **Jirkou**, **1 klíčem**, **1 hádankou** a **1 automatem** → třída (ISIC) → klíče → útěk. Plus UI, zdraví, smrt, menu. |
+| **M3 Vertical slice** | **Celý příběh ve zkrácené verzi, každý systém aspoň jednou:** park → šatna (baterka) → kabinet (zbraň) → pískání a omráčení → tělocvična → **1 patro nahoru** s **Jirkou**, **1 klíčem**, **1 hádankou** a **1 automatem** → třída (ISIC) → klíče → útěk. Plus UI, zdraví, **checkpoint** a smrt, menu. |
 | **M4 Obsah** | Celá škola (všechna patra podle reality), **další učitelé** se schopnostmi, další hádanky a klíče, zvuky, lekačky, ladění obtížnosti. |
 | **M5 Release** | Windows build, itch.io. |
 
@@ -176,16 +180,27 @@ Hra je teď **větší** než původní plán: víc pater, víc učitelů, háda
 
 ---
 
-## 8. Otevřené otázky
+## 8. Rozhodnutí a otevřené otázky
 
-K probrání s Vítkem. Když něco rozhodneme, přepíšeme to výš a odsud to smažeme.
+### Rozhodnuto
 
-- [ ] **Délka hry**: původně 10–15 minut. S víc patry to bude víc. Kolik chceme?
-- [ ] **Zbraň**: co udělá učiteli? Omráčí ho na pár sekund, zažene ho, nebo nic (jen hluk)? Kde se berou náboje?
-- [ ] **Peníze**: kde je hráč najde (skříňky, zem, za hádanky)? Kolik stojí léčení?
-- [ ] **Smrt**: začíná hráč od začátku, od začátku patra, nebo od posledního automatu (checkpoint)?
-- [ ] **Baterka**: vybíjí se? Dají se najít baterie?
+| Otázka | Rozhodnutí |
+|---|---|
+| Co zbraň udělá učiteli? | Dá mu **cooldown**: na určitou dobu ho vyřadí. Délku doladíme při vývoji. |
+| Kde hráč bere peníze? | **Ve skříních, v místnostech a na zemi.** |
+| Co se stane po smrti? | Hra pokračuje od **posledního checkpointu**. |
+| Vybíjí se baterka? | **Ne.** |
+| K čemu jsou hádanky? | Je potřeba je vyřešit **při vstupu do dalšího patra, úrovně nebo místnosti**. |
+| Jména učitelů | Jsou **pozměněná** (smyšlená). Učitel Sedý zůstává. |
+
+### Otevřené otázky
+
+K probrání s Vítkem. Když něco rozhodneme, přesuneme to do tabulky výš a zapíšeme do textu dokumentu.
+
+- [ ] **Počet pater**: kolik pater bude ve hře a které místnosti v nich budou hratelné? *Rozhodneme později.*
+- [ ] **Délka hry**: podle toho, kolik toho zvládneme a jak moc to budeme chtít ladit.
 - [ ] **Hádanky**: jaké konkrétně? (kód k zámku, správné pořadí vypínačů, rovnice na tabuli…)
 - [ ] **Učitelé**: kolik jich bude a jaké mají schopnosti? Bude učitel Sedý i postava?
-- [ ] **Patra**: kolik pater má škola a které místnosti v nich budou hratelné?
-- [ ] **Postavy podle skutečných učitelů**: hru chceme veřejně vydat (M5). Necháme jména a podobu, nebo je pozměníme? Zeptáme se jich?
+- [ ] **Checkpointy**: kde budou? (začátek každého patra, u automatů, po hádance…)
+- [ ] **Náboje**: kolik jich hráč má a dají se najít další?
+- [ ] **Čísla k doladění při vývoji**: délka cooldownu učitele po zásahu, cena léčení, kolik zdraví ubírají učitelé.

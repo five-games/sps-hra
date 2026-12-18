@@ -10,15 +10,15 @@ Hlavní cíl projektu je **naučit se C++ a programování her**. Hotová hra je
 
 ## 1. Hra v kostce
 
-Student si pozdě v noci uvědomí, že nechal ve škole **ISIC**. V šatně najde baterku, v kabinetu zbraň, a pak ho **pískající učitel Jirka Vyhořelý** omráčí. Probudí se v temné tělocvičně a musí se dostat **až do své třídy v nejvyšším patře** pro ISIC, najít klíče od východu a **utéct**. Cestou řeší hádanky, sbírá klíče, léčí se u automatů za peníze a vyhýbá se učitelům, z nichž každý umí ublížit jinak.
+Student si pozdě v noci uvědomí, že nechal ve škole **ISIC**. V šatně najde baterku, v kabinetu zbraň, a pak ho **pískající učitel Jirka Vyhořelý** omráčí. Probudí se v temné tělocvičně a musí se dostat **až do své třídy v nejvyšším patře** pro ISIC, najít klíče od východu a **utéct**. Cestou řeší hádanky (bez nich se nedostane do dalšího patra nebo místnosti), sbírá klíče a peníze, léčí se u automatů a vyhýbá se učitelům, z nichž každý umí ublížit jinak.
 
 | | |
 |---|---|
 | **Místo** | Naše skutečná škola v noci (víc pater) + park před ní. |
 | **Cíl hráče** | Dojít do své třídy v nejvyšším patře pro **ISIC**, najít **klíče od východu** a **utéct**. |
 | **Nepřátelé** | **Učitelé.** Hlavní je Jirka Vyhořelý, další mají každý jinou schopnost. Řídí je stavový automat. |
-| **Hráč má** | **Baterku**, **zbraň** s malým počtem nábojů, zdraví, peníze (na léčivé automaty) a klíče. |
-| **Délka** | Původní cíl 10–15 minut, s novým designem se upřesní. |
+| **Hráč má** | **Baterku** (nevybíjí se), **zbraň** s malým počtem nábojů (zásah učitele na chvíli vyřadí), zdraví, peníze (na léčivé automaty) a klíče. Po smrti se pokračuje od checkpointu. |
+| **Délka** | Podle toho, kolik toho zvládneme. Rozhodne se během vývoje. |
 | **Atmosféra** | Tma, stísněné chodby, nízké rozlišení, hrubé textury, pískání v dálce. |
 
 👉 **Celý herní design** (průchod hrou krok za krokem, postavy, mechaniky, artstyle, otevřené otázky) je v **[GAMEPLAY.md](GAMEPLAY.md)**.
@@ -60,7 +60,7 @@ Každé **patro školy** (a park před ní) je **PNG obrázek, kde 1 pixel = 1 p
 | oranžová | zamčené dveře |
 | šedá | skříňka (dá se prohledat) |
 | fialová | automat (léčení za peníze) |
-| žlutá | předmět (klíč, baterka, zbraň, ISIC…) |
+| žlutá | předmět (klíč, baterka, zbraň, peníze, ISIC…) |
 | azurová | spouštěč skriptované události |
 | modrá | přechod na jinou mapu (hlavní dveře, schody) / východ |
 
@@ -92,7 +92,7 @@ Podklady: [Framebuffers](https://learnopengl.com/Advanced-OpenGL/Framebuffers), 
 |---|---|---|---|
 | **M1** | **Bludiště** | Okno, herní smyčka, FPS kamera (myš + WASD), zdi postavené z PNG mapy, kolize se zdmi. | Dá se chodit po bludišti z PNG a neprojde se zdí. |
 | **M2** | **PS2 look** | Render do 320×240 + `GL_NEAREST`, textury, mlha, dithering, baterka (spotlight). | Screenshot vypadá jako PS2 hra. |
-| **M3** | **Vertical slice** | Celý příběh ve zkrácené verzi, **každý systém aspoň jednou**: park → šatna (baterka) → kabinet (zbraň) → omráčení → tělocvična → 1 patro s Jirkou Vyhořelým, 1 klíčem, 1 hádankou a 1 automatem → třída (ISIC) → klíče → útěk. Plus interakce, inventář, zdraví, peníze, UI, zvuky, menu, výhra/prohra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu (ambiciózní, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 7). |
+| **M3** | **Vertical slice** | Celý příběh ve zkrácené verzi, **každý systém aspoň jednou**: park → šatna (baterka) → kabinet (zbraň) → omráčení → tělocvična → 1 patro s Jirkou Vyhořelým, 1 klíčem, 1 hádankou a 1 automatem → třída (ISIC) → klíče → útěk. Plus interakce, inventář, zdraví, peníze, checkpoint, UI, zvuky, menu, výhra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu (ambiciózní, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 7). |
 | **M4** | **Obsah** | Celá škola podle skutečnosti (všechna patra), **další učitelé** se schopnostmi, další hádanky a klíče, lepší textury, zvuky, „lekačky“, ladění obtížnosti. | Hra se dá dohrát od parku až po útěk. |
 | **M5** | **Release** | Windows build, stránka a upload na itch.io (nástroj [butler](https://itch.io/docs/butler/)). | Hru si může stáhnout kdokoli. |
 
