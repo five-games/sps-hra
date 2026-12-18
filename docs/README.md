@@ -8,7 +8,8 @@ Jestli jsi úplný začátečník, nevadí. Dokumenty jsou psané tak, aby se da
 
 | # | Soubor | O čem je | Kdy |
 |---|---|---|---|
-| 1 | [PLAN.md](PLAN.md) | **Co děláme a proč.** Popis hry, technologie, milníky, pravidla. | Hned na začátku, celé. |
+| 1 | [PLAN.md](PLAN.md) | **Co děláme a proč.** Hra v kostce, technologie, milníky, pravidla. | Hned na začátku, celé. |
+| 1b | [GAMEPLAY.md](GAMEPLAY.md) | **Herní design.** Příběh krok za krokem, postavy, mechaniky, artstyle, otevřené otázky. | Hned po PLAN.md. |
 | 2 | [SETUP.md](SETUP.md) | **Instalace.** Balíčky, git, GitHub, editor, první build. | Než začneš cokoli dělat. |
 | 3 | [WORKFLOW.md](WORKFLOW.md) | **Jak pracujeme.** Od issue přes branch a PR po merge, a jak psát kód. | Než začneš na první úloze. |
 | 4 | [TYDEN-1.md](TYDEN-1.md) | **Plán prvního týdne.** Co má kdo udělat a co se má naučit. | Na začátku týdne a průběžně. |

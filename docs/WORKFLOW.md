@@ -214,7 +214,7 @@ Víc v dokumentaci GitHubu: [Reviewing proposed changes in a pull request](https
 | Složka | Co tam patří | Pravidlo |
 |---|---|---|
 | `src/engine/` | Obecné věci: okno, vstup, čas, shader, renderer | **Nesmí** includovat nic z `src/game/`. |
-| `src/game/` | Věci specifické pro naši hru: hráč, nepřítel, mapa, pravidla | Smí používat `engine`. |
+| `src/game/` | Věci specifické pro naši hru: hráč, učitelé, mapa, předměty, pravidla | Smí používat `engine`. |
 | `assets/` | Shadery (`assets/shaders/`), mapy, textury, zvuky | Žádný C++ kód. |
 | `external/` | Cizí knihovny vložené do repa (glad, stb_image …) | **Neupravujeme.** |
 

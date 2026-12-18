@@ -1,6 +1,6 @@
 # Plán projektu
 
-Pracovní název: **sps-hra**. Školní projekt, krátká hororová FPS ve stylu PS2. Píšeme ji v čistém C++ nad vlastním malým enginem.
+Pracovní název: **sps-hra**. Školní projekt: hororová FPS, která se odehrává v noci v **naší škole**, s grafikou ve stylu PS2 / her kolem roku 2003. Píšeme ji v čistém C++ nad vlastním malým enginem.
 
 Hlavní cíl projektu je **naučit se C++ a programování her**. Hotová hra je až druhý cíl. Proto si všechno píšeme sami, jen s pár malými knihovnami. Když stojíme před volbou „rychle to obejít“ nebo „pochopit to“, volíme pochopení.
 
@@ -10,35 +10,18 @@ Hlavní cíl projektu je **naučit se C++ a programování her**. Hotová hra je
 
 ## 1. Hra v kostce
 
+Student si pozdě v noci uvědomí, že nechal ve škole **ISIC**. V šatně najde baterku, v kabinetu zbraň, a pak ho **pískající učitel Jirka Vyhořelý** omráčí. Probudí se v temné tělocvičně a musí se dostat **až do své třídy v nejvyšším patře** pro ISIC, najít klíče od východu a **utéct**. Cestou řeší hádanky (bez nich se nedostane do dalšího patra nebo místnosti), sbírá klíče a peníze, léčí se u automatů a vyhýbá se učitelům, z nichž každý umí ublížit jinak.
+
 | | |
 |---|---|
-| **Místo** | Jedna budova: škola v noci. Chodby, třídy, schodiště, sklep. |
-| **Cíl hráče** | Najít **3 pojistky / klíče**, zapnout jimi proud (nebo odemknout hlavní dveře) a **utéct**. |
-| **Nepřítel** | **Jeden.** Řídí ho stavový automat (viz níže). |
-| **Hráč má** | **Baterku** (hlavní zdroj světla) a zbraň s **velmi malým počtem nábojů**. Střílet se dá, ale spíš je lepší se schovat. |
-| **Délka** | 10–15 minut hraní. |
-| **Atmosféra** | Tma, mlha, nízké rozlišení, rozpixelované textury, tiché kroky, šum. |
+| **Místo** | Naše skutečná škola v noci (víc pater) + park před ní. |
+| **Cíl hráče** | Dojít do své třídy v nejvyšším patře pro **ISIC**, najít **klíče od východu** a **utéct**. |
+| **Nepřátelé** | **Učitelé.** Hlavní je Jirka Vyhořelý, další mají každý jinou schopnost. Řídí je stavový automat. |
+| **Hráč má** | **Baterku** (nevybíjí se), **zbraň** s malým počtem nábojů (zásah učitele na chvíli vyřadí), zdraví, peníze (na léčivé automaty) a klíče. Po smrti se pokračuje od checkpointu. |
+| **Délka** | Podle toho, kolik toho zvládneme. Rozhodne se během vývoje. |
+| **Atmosféra** | Tma, stísněné chodby, nízké rozlišení, hrubé textury, pískání v dálce. |
 
-### Nepřítel: stavový automat
-
-```
-          slyší zvuk                 vidí hráče
- BLOUDÍ ───────────────▶ SLYŠÍ ─────────────────▶ PRONÁSLEDUJE
-   ▲  (náhodné body      (jde k místu               │   │
-   │   na mapě)            zvuku)                   │   │ je blízko
-   │                         │                      │   ▼
-   │      nic nenašel        │     ztratil hráče    │  ÚTOČÍ
-   └─────────────────────────┴──────────────────────┘   │
-                                                        │ hráč utekl
-                                                        └──▶ PRONÁSLEDUJE
-```
-
-- **Bloudí**: chodí mezi náhodnými body na mapě.
-- **Slyší**: hráč vydal zvuk (běh, výstřel), nepřítel jde na místo, odkud zvuk přišel.
-- **Pronásleduje**: vidí hráče a jde za ním. Když ho delší dobu nevidí, vrátí se k bloudění.
-- **Útočí**: je u hráče, způsobí zranění a má cooldown.
-
-Na stavový automat je dobrá kapitola [State](https://gameprogrammingpatterns.com/state.html) v Game Programming Patterns.
+👉 **Celý herní design** (průchod hrou krok za krokem, postavy, mechaniky, artstyle, otevřené otázky) je v **[GAMEPLAY.md](GAMEPLAY.md)**.
 
 ---
 
@@ -64,16 +47,24 @@ Nepíšeme ale úplně všechno od nuly. Na nudné nebo hodně složité věci, 
 
 ### Level jako obrázek
 
-Mapa patra je **PNG obrázek, kde 1 pixel = 1 políčko mřížky**. Barva pixelu určuje, co na políčku je. Příklad (barvy upřesníme v issue o mapě):
+Každé **patro školy** (a park před ní) je **PNG obrázek, kde 1 pixel = 1 políčko mřížky**. Barva pixelu určuje, co na políčku je. Návrh barev (přesné RGB hodnoty určí issue #9):
 
 | Barva | Význam |
 |---|---|
 | černá | zeď |
 | bílá | podlaha |
+| tmavě zelená | strom / keř (překážka v parku) |
 | zelená | start hráče |
-| červená | start nepřítele |
-| žlutá | pojistka / klíč |
-| modrá | východ |
+| červená | start učitele |
+| hnědá | dveře |
+| oranžová | zamčené dveře |
+| šedá | skříňka (dá se prohledat) |
+| fialová | automat (léčení za peníze) |
+| žlutá | předmět (klíč, baterka, zbraň, peníze, ISIC…) |
+| azurová | spouštěč skriptované události |
+| modrá | přechod na jinou mapu (hlavní dveře, schody) / východ |
+
+Barva říká jen, **co** na políčku je. **Které** dveře otevírá který klíč nebo co leží ve které skříňce, se bude zapisovat zvlášť (viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 5).
 
 Mapu nakreslí kdokoli v GIMPu nebo Asepritu a engine z ní postaví 3D zdi. Kolize s mřížkou je jednoduchá: hráč nesmí vejít do políčka se zdí.
 
@@ -81,7 +72,7 @@ Mapu nakreslí kdokoli v GIMPu nebo Asepritu a engine z ní postaví 3D zdi. Kol
 
 ### PS2 look
 
-Hra má vypadat jako z doby PlayStation 2 (rok 2000), i když běží na moderním počítači. Nízké rozlišení a tma se navíc skvěle hodí k hororu: hráč nevidí všechno a fantazie si domyslí zbytek. Postup:
+Hra má vypadat jako z doby PlayStation 2 a her kolem roku 2003 (inspirace: katakomby ve *Vietcongu*, UI z *Hobo: Tough Life*, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 6), i když běží na moderním počítači. Nízké rozlišení a tma se navíc skvěle hodí k hororu: hráč nevidí všechno a fantazie si domyslí zbytek. Postup:
 
 1. **Malé rozlišení**: celá scéna se vykreslí do vlastního framebufferu, např. **320×240**, a ten se nakonec roztáhne na celé okno.
 2. **`GL_NEAREST`** filtrování textur i výsledného framebufferu, takže pixely zůstanou ostré a čtverečkové.
@@ -101,8 +92,8 @@ Podklady: [Framebuffers](https://learnopengl.com/Advanced-OpenGL/Framebuffers), 
 |---|---|---|---|
 | **M1** | **Bludiště** | Okno, herní smyčka, FPS kamera (myš + WASD), zdi postavené z PNG mapy, kolize se zdmi. | Dá se chodit po bludišti z PNG a neprojde se zdí. |
 | **M2** | **PS2 look** | Render do 320×240 + `GL_NEAREST`, textury, mlha, dithering, baterka (spotlight). | Screenshot vypadá jako PS2 hra. |
-| **M3** | **Vertical slice** | Pojistky/klíče, východ, nepřítel se stavovým automatem, střelba s omezenými náboji, zdraví, zvuky, menu, výhra/prohra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu. |
-| **M4** | **Obsah** | Celá škola, lepší textury, zvuky, ladění obtížnosti, „lekačky“. | Hra trvá 10–15 minut a dá se dohrát. |
+| **M3** | **Vertical slice** | Celý příběh ve zkrácené verzi, **každý systém aspoň jednou**: park → šatna (baterka) → kabinet (zbraň) → omráčení → tělocvična → 1 patro s Jirkou Vyhořelým, 1 klíčem, 1 hádankou a 1 automatem → třída (ISIC) → klíče → útěk. Plus interakce, inventář, zdraví, peníze, checkpoint, UI, zvuky, menu, výhra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu (ambiciózní, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 7). |
+| **M4** | **Obsah** | Celá škola podle skutečnosti (všechna patra), **další učitelé** se schopnostmi, další hádanky a klíče, lepší textury, zvuky, „lekačky“, ladění obtížnosti. | Hra se dá dohrát od parku až po útěk. |
 | **M5** | **Release** | Windows build, stránka a upload na itch.io (nástroj [butler](https://itch.io/docs/butler/)). | Hru si může stáhnout kdokoli. |
 
 > ⚠️ **Po M3 nepřidáváme žádné nové systémy.** Od té doby jen obsah, ladění a opravy chyb. Nápady na nové systémy se zapíšou do seznamu níže a počkají.
@@ -112,7 +103,7 @@ Podklady: [Framebuffers](https://learnopengl.com/Advanced-OpenGL/Framebuffers), 
 Tyhle věci jsou zajímavé, ale **před dokončením M3 je neděláme**:
 
 - skeletální animace
-- víc nepřátel / víc typů nepřátel
+- učitelé se zcela novou mechanikou, která nejde poskládat z toho, co umí stavový automat a schopnosti z M3 (další učitelé jako takoví patří do M4 jako obsah)
 - level modelovaný v Blenderu (místo PNG mřížky)
 - Dear ImGui debug UI ([ocornut/imgui](https://github.com/ocornut/imgui))
 
@@ -126,8 +117,8 @@ Nový nápad sem jen připište, nezačínejte ho programovat.
 sps-hra/
 ├── src/
 │   ├── engine/     # okno, renderer, shadery, vstup, čas: nic specifického pro tuhle hru
-│   └── game/       # hráč, nepřítel, mapa, pravidla hry
-├── assets/         # mapy (PNG), textury, zvuky, shadery
+│   └── game/       # hráč, učitelé, mapa, předměty, pravidla hry
+├── assets/         # mapy pater (PNG), textury, zvuky, shadery
 ├── external/       # knihovny přibalené do repa (glad, stb_image, miniaudio …)
 ├── docs/           # plán, návody, zdroje, osobní zápisky
 ├── CMakeLists.txt  # popis buildu (issue #2)

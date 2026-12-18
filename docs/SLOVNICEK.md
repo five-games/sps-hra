@@ -130,13 +130,31 @@ Vysvětlení slov, která se v projektu pořád opakují. Řazeno podle témat. 
 
 **Fixed timestep**: Svět se aktualizuje vždy po stejném kroku (např. 1/60 s), bez ohledu na FPS. Stabilnější pro fyziku.
 
-**Stavový automat (state machine)**: Objekt je vždy v jednom **stavu** (bloudí / slyší / pronásleduje / útočí) a podle událostí **přechází** do jiných. Takhle bude řízený nepřítel.
+**Stavový automat (state machine)**: Objekt je vždy v jednom **stavu** (bloudí / slyší / pronásleduje / útočí) a podle událostí **přechází** do jiných. Takhle budou řízení učitelé (nepřátelé).
 
 **Kolize**: Zjištění, jestli do sebe dvě věci narazily (hráč a zeď). U mřížky stačí zjistit, jestli je cílové políčko zeď.
 
 **Vertical slice**: Malá, ale **kompletní** verze hry: všechny hlavní systémy fungují dohromady od začátku do konce, jen je málo obsahu.
 
 **Asset**: Cokoli, co není kód: obrázky, zvuky, mapy, shadery, modely.
+
+**Spawn**: Místo a okamžik, kdy se hráč (nebo učitel) objeví ve hře.
+
+**Interakce**: Akce „použij věc před sebou“ (otevřít skříňku nebo dveře, sebrat předmět, použít automat), typicky na klávesu `E`.
+
+**Inventář**: Seznam věcí, které hráč nese (baterka, zbraň, klíče, ISIC, peníze).
+
+**UI / HUD**: Všechno, co se kreslí „přes“ hru a není součástí 3D světa: ukazatel zdraví, náboje, peníze, nápovědy. HUD (*heads-up display*) je ta část, která je vidět pořád během hraní.
+
+**Skriptovaná událost**: Předem připravená situace, která se spustí na určitém místě nebo po určité akci (pískání, omráčení hráče, přesun do tělocvičny). Spouští ji **spouštěč** (*trigger*), u nás políčko na mapě.
+
+**Billboard**: 2D obrázek ve 3D světě, který se vždycky natočí čelem k hráči. Levný způsob, jak zobrazit postavu bez 3D modelu.
+
+**Checkpoint**: Uložené místo ve hře. Když hráč umře, pokračuje odsud, a ne od úplného začátku.
+
+**Cooldown**: Doba, po kterou něco nejde znovu použít nebo kdy postava „odpočívá“. U nás třeba učitel, kterého hráč trefil, na chvíli nic nedělá.
+
+**Mockup**: Obrázek, jak bude něco (např. UI) vypadat, nakreslený dřív, než se to začne programovat.
 
 ---
 
