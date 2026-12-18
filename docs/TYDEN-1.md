@@ -2,7 +2,7 @@
 
 **Cíl týdne:** postavit kostru, na které bude stát všechno ostatní.
 
-Po tomhle týdnu umí náš program jedinou věc: otevře okno a v něm se **točí barevný trojúhelník**. Zní to málo, ale pod tím je skoro všechno, co hra potřebuje: build systém, okno, spojení s grafickou kartou, herní smyčka, měření času, ovládání a první shader. Na tom pak postavíme bludiště, monstrum i celou školu.
+Po tomhle týdnu umí náš program jedinou věc: otevře okno a v něm se **točí barevný trojúhelník**. Zní to málo, ale pod tím je skoro všechno, co hra potřebuje: build systém, okno, spojení s grafickou kartou, herní smyčka, měření času, ovládání a první shader. Na tom pak postavíme chodby, učitele i celou školu.
 
 Milník na GitHubu: **Týden 1 – Základ**. Neznámé pojmy jsou ve [SLOVNICEK.md](SLOVNICEK.md).
 
@@ -26,7 +26,7 @@ Týden je hotový, když platí **všechno** z tohoto:
 
 1. Projdi celý **[SETUP.md](SETUP.md)**: nainstaluj balíčky, nastav git a GitHub, nainstaluj editor.
 2. Přečti si **[WORKFLOW.md](WORKFLOW.md)**, hlavně kapitolu 2 (postup krok za krokem). Podle ní budeš dělat každé issue.
-3. Přečti si **[PLAN.md](PLAN.md)**, abys věděl, kam celá hra míří.
+3. Přečti si **[PLAN.md](PLAN.md)** a **[GAMEPLAY.md](GAMEPLAY.md)**, abys věděl, kam celá hra míří.
 
 ---
 
@@ -75,10 +75,10 @@ Cílem týdne **není trojúhelník, ale pochopit tyhle čtyři věci**. U každ
 
 ### 1. Herní smyčka
 
-Běžný program (třeba kalkulačka) **čeká**, až něco uděláš. Hra ale musí běžet pořád: monstrum chodí, i když se nehýbeš. Proto je celá hra **jedna velká smyčka**, která se točí, dokud ji hráč nevypne. Jedné otočce se říká **snímek** (frame) a každý snímek má tři kroky:
+Běžný program (třeba kalkulačka) **čeká**, až něco uděláš. Hra ale musí běžet pořád: Jirka Vyhořelý chodí a píská, i když se nehýbeš. Proto je celá hra **jedna velká smyčka**, která se točí, dokud ji hráč nevypne. Jedné otočce se říká **snímek** (frame) a každý snímek má tři kroky:
 
 1. **Vstup**: zjisti, co hráč udělal od minulého snímku (stiskl klávesu, pohnul myší, zavřel okno). SDL to sbírá do fronty **událostí** a my je všechny vybereme.
-2. **Update**: posuň svět dopředu. Pohni hráčem, monstrem, otoč trojúhelník…
+2. **Update**: posuň svět dopředu. Pohni hráčem, učitelem, otoč trojúhelník…
 3. **Render**: smaž obrazovku, nakresli všechno znovu a ukaž to (`SDL_GL_SwapWindow`).
 
 **Otázky:**

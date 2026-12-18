@@ -140,7 +140,7 @@ Cppreference je **přesná, ale stručná** reference, něco jako slovník. Na u
 
 - [Game Loop – Game Programming Patterns](https://gameprogrammingpatterns.com/game-loop.html): proč hra potřebuje smyčku a různé způsoby, jak řídit její čas. **Povinné čtení k týdnu 1.**
 - [Update Method – Game Programming Patterns](https://gameprogrammingpatterns.com/update-method.html): jak každý herní objekt dostane svůj `update(dt)`.
-- [State – Game Programming Patterns](https://gameprogrammingpatterns.com/state.html): stavové automaty, podle nich naprogramujeme nepřítele.
+- [State – Game Programming Patterns](https://gameprogrammingpatterns.com/state.html): stavové automaty, podle nich naprogramujeme učitele (nepřátele).
 - [Fix Your Timestep! – Glenn Fiedler](https://gafferongames.com/post/fix_your_timestep/): variabilní vs. pevný časový krok a akumulátor. Klasický článek o delta time.
 
 ### PS2 look (milník M2)
