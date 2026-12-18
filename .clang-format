@@ -1,0 +1,30 @@
+# Pravidla formátování C++ kódu pro clang-format.
+# Editor je použije při uložení souboru, ručně: clang-format -i soubor.cpp
+# Všechny volby: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+---
+Language: Cpp
+
+# Základ: styl projektu LLVM. Je jednoduchý, rozšířený a dobře zdokumentovaný.
+# Níže měníme jen pár věcí.
+BasedOnStyle: LLVM
+
+# Odsazení 4 mezerami (LLVM má 2). Bloky jsou lépe vidět
+# a stejně odsazuje i LearnOpenGL, ze kterého se budeme hodně učit.
+IndentWidth: 4
+
+# public: / private: zarovnat s klíčovým slovem class (při odsazení 4 je potřeba -4).
+AccessModifierOffset: -4
+
+# Maximální délka řádku. 80 je s odsazením 4 a dlouhými názvy z OpenGL moc málo.
+ColumnLimit: 100
+
+# Hvězdička a & patří k typu: int* ptr, const std::string& name.
+# Typ je „ukazatel na int“, proto se píše dohromady (C++ Core Guidelines).
+PointerAlignment: Left
+
+# Krátké metody přímo v definici třídy smí zůstat na jednom řádku:
+#   int width() const { return m_width; }
+AllowShortFunctionsOnASingleLine: Inline
+
+# Na konci souboru vždycky nový řádek.
+InsertNewlineAtEOF: true

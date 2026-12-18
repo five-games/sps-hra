@@ -1,0 +1,6 @@
+.idea/
+.cache/
+.vscode/
+build/
+out/
+compile_commands.json
