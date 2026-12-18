@@ -1,0 +1,4 @@
+# Cizí kód v external/ neupravujeme (viz docs/WORKFLOW.md, kapitola 4.1),
+# proto ho clang-format ani editor při uložení nesmí přeformátovat.
+DisableFormat: true
+SortIncludes: Never
