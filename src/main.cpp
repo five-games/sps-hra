@@ -9,6 +9,15 @@ void processInput(engine::Window& window) {
     window.pollEvents();
 }
 
+void update(float dt) {
+    //zatim nic - pohyb sveta
+}
+
+void  render (engine::Window& window) {
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    window.swapBuffers();
+}
+
 int main(int /*argc*/, char* /*argv*/[]) {
     try {
         engine::Window window("sps-hra", 640, 480);
@@ -16,8 +25,8 @@ int main(int /*argc*/, char* /*argv*/[]) {
 
         while (!window.shouldClose()) {
             processInput(window);
-            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-            window.swapBuffers();
+            update(0.0f);
+            render(window);
         }
     } catch (const std::exception& e) {
         std::cerr << "Chyba: " << e.what() << "\n";
