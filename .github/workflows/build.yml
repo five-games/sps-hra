@@ -1,0 +1,19 @@
+name: Build
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    strategy:
+      matrix:
+        preset: [debug, release]
+      steps:
+        - name: Nainstalovat baliky
+          run: dnf install -y gcc-c++ cmake ninja-build git gdb SDL3-devel glm-devel mesa-libGL-devel libasan clang-tools-extra
+        - uses: actions/checkout@v4
+        - run: cmake --preset ${{ matrix.preset }}
+        - run: cmake --build --preset ${{ matrix.preset }}
