@@ -1,6 +1,23 @@
-#include  <iostream>
+#include "engine/Window.h"
 
-int main() {
-    std::cout << "Hra bezi! :D\n";
+#include <SDL3/SDL_main.h>
+#include <exception>
+#include <glad/gl.h>
+#include <iostream>
+
+int main(int /*argc*/, char* /*argv*/[]) {
+    try {
+        engine::Window window("sps-hra", 640, 480);
+        glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
+
+        while (!window.shouldClose()) {
+            window.pollEvents();
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            window.swapBuffers();
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "Chyba: " << e.what() << "\n";
+        return 1;
+    }
     return 0;
 }
