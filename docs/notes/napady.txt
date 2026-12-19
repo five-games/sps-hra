@@ -1,0 +1,2 @@
+- OP zbran nebo predmet v kabinetu noskovy (potreba kod do knihovny), pak spawn noskovy ktera bude rikat
+- nevrkla yapping ve tride strojaru
