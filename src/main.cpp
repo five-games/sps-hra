@@ -44,6 +44,10 @@ int main() {
     }
 
     std::cout << "OpenGL " << glGetString(GL_VERSION) << "\n";
+    if (!SDL_GL_SetSwapInterval(1)) {
+      SDL_Log("Vsync se nepodarilo zapnout: %s", SDL_GetError());
+    }
+    glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
     while (!done) {
         SDL_Event event;
@@ -54,7 +58,8 @@ int main() {
             }
         }
 
-        // herni logika?
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        SDL_GL_SwapWindow(window);
     }
 
     SDL_GL_DestroyContext(context);
