@@ -13,7 +13,8 @@ add_library(glad STATIC external/glad/src/gl.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
 # Náš program
-add_executable(sps-hra src/main.cpp)
+add_executable(sps-hra src/main.cpp src/engine/Window.cpp)
+target_include_directories(sps-hra PRIVATE src)
 target_compile_features(sps-hra PRIVATE cxx_std_20)
 set_target_properties(sps-hra PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(sps-hra PRIVATE SDL3::SDL3 glm::glm glad)
@@ -23,6 +24,6 @@ target_compile_options(sps-hra PRIVATE -Wall -Wextra -Wpedantic)
 
 # AddressSanitizer: přepínač je potřeba při překladu i při linkování
 if(SPS_ASAN)
-    target_compile_options(sps-hra PRIVATE -fsanitize=address -fno-omit-frame-pointer)
-    target_link_options(sps-hra PRIVATE -fsanitize=address)
+  target_compile_options(sps-hra PRIVATE -fsanitize=address -fno-omit-frame-pointer)
+  target_link_options(sps-hra PRIVATE -fsanitize=address)
 endif()
