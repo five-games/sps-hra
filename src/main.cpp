@@ -5,7 +5,7 @@
 #include <glad/gl.h>
 #include <iostream>
 
-int main(int argc, char* argv[]) {
+int main(int /*argc*/, char* /*argv*/[]) {
     try {
         engine::Window window("sps-hra", 640, 480);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
