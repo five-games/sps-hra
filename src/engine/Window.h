@@ -12,6 +12,7 @@ public:
 
     void pollEvents();
     void swapBuffers();
+    void setTitle(const std::string& title);
     bool shouldClose() const { return m_shouldClose; }
 
 private:
