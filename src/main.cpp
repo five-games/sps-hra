@@ -5,13 +5,17 @@
 #include <glad/gl.h>
 #include <iostream>
 
+void processInput(engine::Window& window) {
+    window.pollEvents();
+}
+
 int main(int /*argc*/, char* /*argv*/[]) {
     try {
         engine::Window window("sps-hra", 640, 480);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
         while (!window.shouldClose()) {
-            window.pollEvents();
+            processInput(window);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             window.swapBuffers();
         }
