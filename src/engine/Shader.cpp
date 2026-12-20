@@ -4,11 +4,13 @@
 
 #include "engine/Shader.h"
 
+#include <fstream>
 #include <glad/gl.h>
+#include <sstream>
 #include <stdexcept>
 #include <string>
-#include <fstream>
-#include <sstream>
+#include <utility>
+#include <glm/gtc/type_ptr.hpp>
 
 namespace {
 std::string loadFile(const std::string& path) {
@@ -87,6 +89,22 @@ Shader::~Shader() {
 
 void Shader::use() const {
     glUseProgram(m_programId);
+}
+
+Shader::Shader(Shader&& other) noexcept
+    : m_programId(std::exchange(other.m_programId, 0)) {}
+
+Shader& Shader::operator=(Shader&& other) noexcept {
+    if (this != &other) {
+        glDeleteProgram(m_programId);
+        m_programId = std::exchange(other.m_programId, 0);
+    }
+    return *this;
+}
+
+void Shader::setMat4(const std::string& name, const glm::mat4& value) const {
+    const GLint location = glGetUniformLocation(m_programId, name.c_str());
+    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 }
 
 } // namespace engine

@@ -5,6 +5,7 @@
 #pragma once
 
 #include <glad/gl.h>
+#include <glm/glm.hpp>
 #include <string>
 
 namespace engine {
@@ -16,6 +17,11 @@ public:
 
     Shader(const Shader&) = delete;
     Shader& operator=(const Shader&) = delete;
+
+    Shader(Shader&& other) noexcept;
+    Shader& operator=(Shader&& other) noexcept;
+
+    void setMat4(const std::string& name, const glm::mat4& value) const;
 
     void use() const;
 
