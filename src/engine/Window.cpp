@@ -49,6 +49,12 @@ void Window::pollEvents() {
         if (event.type == SDL_EVENT_QUIT) {
             m_shouldClose = true;
         }
+        if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) {
+            m_shouldClose = true;
+        }
+        if (event.type == SDL_EVENT_MOUSE_MOTION) {
+            std::cout << "mys: " << event.motion.xrel << ", " << event.motion.yrel << "\n";
+        }
     }
 }
 
@@ -58,6 +64,10 @@ void Window::swapBuffers() {
 
 void Window::setTitle(const std::string& title) {
     SDL_SetWindowTitle(m_window.get(), title.c_str());
+}
+
+void Window::setRelativeMouseMode(bool enabled) {
+    SDL_SetWindowRelativeMouseMode(m_window.get(), enabled);
 }
 
 } // namespace engine
