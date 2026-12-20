@@ -1,20 +1,20 @@
-#include "engine/Window.h"
 #include "engine/Shader.h"
+#include "engine/Window.h"
 #include <SDL3/SDL_main.h>
+#include <algorithm>
 #include <exception>
 #include <glad/gl.h>
 #include <iostream>
-#include <algorithm>
 
 void processInput(engine::Window& window) {
     window.pollEvents();
 }
 
 void update(float dt) {
-    //zatim nic - pohyb sveta
+    // zatim nic - pohyb sveta
 }
 
-void  render (engine::Window& window) {
+void render(engine::Window& window) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.swapBuffers();
 }

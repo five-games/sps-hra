@@ -6,11 +6,11 @@
 
 #include <fstream>
 #include <glad/gl.h>
+#include <glm/gtc/type_ptr.hpp>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
-#include <glm/gtc/type_ptr.hpp>
 
 namespace {
 std::string loadFile(const std::string& path) {
@@ -30,7 +30,7 @@ GLuint compileShader(GLenum type, const std::string& path) {
 
     const GLuint shader = glCreateShader(type);
     glShaderSource(shader, 1, &sourcePtr, nullptr); // předá zdroják: 1 string, délku si zjistí sám
-    glCompileShader(shader); // zkompiluje, ale o chybě sám nic neřekne
+    glCompileShader(shader);                        // zkompiluje, ale o chybě sám nic neřekne
 
     int success = 0;
     glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
@@ -44,8 +44,7 @@ GLuint compileShader(GLenum type, const std::string& path) {
     return shader;
 }
 
-
-}
+} // namespace
 
 namespace engine {
 
@@ -78,9 +77,9 @@ Shader::Shader(const std::string& vertexPath, const std::string& fragmentPath) {
         char infoLog[512];
         glGetProgramInfoLog(m_programId, sizeof(infoLog), nullptr, infoLog);
         glDeleteProgram(m_programId);
-        throw std::runtime_error("Chyba linkovani " + vertexPath + " + " + fragmentPath + ":\n" + infoLog);
+        throw std::runtime_error("Chyba linkovani " + vertexPath + " + " + fragmentPath + ":\n" +
+                                 infoLog);
     }
-
 }
 
 Shader::~Shader() {
@@ -91,8 +90,7 @@ void Shader::use() const {
     glUseProgram(m_programId);
 }
 
-Shader::Shader(Shader&& other) noexcept
-    : m_programId(std::exchange(other.m_programId, 0)) {}
+Shader::Shader(Shader&& other) noexcept : m_programId(std::exchange(other.m_programId, 0)) {}
 
 Shader& Shader::operator=(Shader&& other) noexcept {
     if (this != &other) {
