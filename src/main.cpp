@@ -23,11 +23,20 @@ int main(int /*argc*/, char* /*argv*/[]) {
         engine::Window window("sps-hra", 640, 480);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
-        window.setTitle("test-titulku");
+        int frameCount = 0;
+        Uint64 frameCountStart = SDL_GetTicks();
 
         Uint64 last = SDL_GetTicksNS();
 
         while (!window.shouldClose()) {
+            frameCount = frameCount + 1;
+
+            if (SDL_GetTicks() - frameCountStart >= 1000) {
+                window.setTitle("sps-hra | FPS: " + std::to_string(frameCount));
+                frameCount = 0;
+                frameCountStart = SDL_GetTicks();
+            }
+
             Uint64 now = SDL_GetTicksNS();
             double dt = (now - last) / 1'000'000'000.0;
             dt = std::min(dt, 0.1);
