@@ -52,6 +52,9 @@ void Window::pollEvents() {
         if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) {
             m_shouldClose = true;
         }
+        if (event.type == SDL_EVENT_MOUSE_MOTION) {
+            std::cout << "mys: " << event.motion.xrel << ", " << event.motion.yrel << "\n";
+        }
     }
 }
 
