@@ -5,8 +5,33 @@
 #include <iostream>
 #include <algorithm>
 
+void addKey(std::string& text, const std::string& name) {
+    if (!text.empty()) {
+        text += "+";
+    }
+    text += name;
+}
+
 void processInput(engine::Window& window) {
     window.pollEvents();
+    const bool* keys = SDL_GetKeyboardState(nullptr);
+
+    std::string text;
+
+    if (keys[SDL_SCANCODE_W]) { addKey(text, "W"); }
+    if (keys[SDL_SCANCODE_A]) { addKey(text, "A"); }
+    if (keys[SDL_SCANCODE_S]) { addKey(text, "S"); }
+    if (keys[SDL_SCANCODE_D]) { addKey(text, "D"); }
+
+    static std::string previousText;
+    if (text != previousText) {
+        if (text.empty() && previousText != "none") {
+            std::cout << "(none)\n";
+        } else {
+            std::cout << text << "\n";
+        }
+        previousText = text;
+    }
 }
 
 void update(float dt) {
