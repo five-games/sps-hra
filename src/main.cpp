@@ -24,12 +24,6 @@ int main(int /*argc*/, char* /*argv*/[]) {
         engine::Window window("sps-hra", 640, 480);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
-        engine::Shader a("assets/shaders/basic.vert", "assets/shaders/basic.frag");
-        engine::Shader b = std::move(a);
-        b.use();
-        b.setMat4("uTransform", glm::mat4(1.0f));
-        std::cout << "GL chyba: " << glGetError() << "\n";
-
         int frameCount = 0;
         Uint64 frameCountStart = SDL_GetTicks();
 
