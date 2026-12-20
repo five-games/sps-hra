@@ -60,4 +60,8 @@ void Window::setTitle(const std::string& title) {
     SDL_SetWindowTitle(m_window.get(), title.c_str());
 }
 
+void Window::setRelativeMouseMode(bool enabled) {
+    SDL_SetWindowRelativeMouseMode(m_window.get(), enabled);
+}
+
 } // namespace engine
