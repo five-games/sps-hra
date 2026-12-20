@@ -13,7 +13,9 @@ add_library(glad STATIC external/glad/src/gl.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
 # Náš program
-add_executable(sps-hra src/main.cpp src/engine/Window.cpp)
+add_executable(sps-hra src/main.cpp src/engine/Window.cpp
+        src/engine/Shader.h
+        src/engine/Shader.cpp)
 target_include_directories(sps-hra PRIVATE src)
 target_compile_features(sps-hra PRIVATE cxx_std_20)
 set_target_properties(sps-hra PROPERTIES CXX_EXTENSIONS OFF)
