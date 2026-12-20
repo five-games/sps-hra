@@ -56,4 +56,8 @@ void Window::swapBuffers() {
     SDL_GL_SwapWindow(m_window.get());
 }
 
+void Window::setTitle(const std::string& title) {
+    SDL_SetWindowTitle(m_window.get(), title.c_str());
+}
+
 } // namespace engine
