@@ -57,7 +57,7 @@ int main(int /*argc*/, char* /*argv*/[]) {
         window.setRelativeMouseMode(true);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
-        engine::Shader shader("assets/shaders/basic.vert", "assets/shaders/basic.frag");
+        engine::Shader shader("assets/shaders/triangle.vert", "assets/shaders/triangle.frag");
 
         //cervenej trojuhelnik
         const float vertices[] = {
@@ -78,6 +78,9 @@ int main(int /*argc*/, char* /*argv*/[]) {
 
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0); // argumenty -> "0": ktery vstup shaderu; "3": kolik cisel na vrchol x,y,z; "GL_FLOAT": typ tech cisel; "GL_FALSE": neprepocitavat
         glEnableVertexAttribArray(0);
+
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+        glEnableVertexAttribArray(1);
         //------
 
         int frameCount = 0;
