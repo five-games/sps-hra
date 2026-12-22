@@ -39,8 +39,15 @@ void update(float dt) {
     // zatim nic - pohyb sveta
 }
 
-void render(engine::Window& window) {
+void render(engine::Window& window, const engine::Shader& shader, GLuint vao) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    shader.use();
+    shader.setMat4("uTransform", glm::mat4(1.0f));
+
+    glBindVertexArray(vao);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+
     window.swapBuffers();
 }
 
@@ -49,6 +56,29 @@ int main(int /*argc*/, char* /*argv*/[]) {
         engine::Window window("sps-hra", 640, 480);
         window.setRelativeMouseMode(true);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
+
+        engine::Shader shader("assets/shaders/basic.vert", "assets/shaders/basic.frag");
+
+        //cervenej trojuhelnik
+        const float vertices[] = {
+          -0.5f, -0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
+            0.0f, 0.5f, 0.0f,   0.0f, 0.0f, 1.0f
+        };
+
+        //--- sracky pro grafiku s trojuhelnikem---
+        GLuint vbo = 0;
+        glGenBuffers(1, &vbo);
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+        GLuint vao = 0;
+        glGenVertexArrays(1, &vao);
+        glBindVertexArray(vao);
+
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0); // argumenty -> "0": ktery vstup shaderu; "3": kolik cisel na vrchol x,y,z; "GL_FLOAT": typ tech cisel; "GL_FALSE": neprepocitavat
+        glEnableVertexAttribArray(0);
+        //------
 
         int frameCount = 0;
         Uint64 frameCountStart = SDL_GetTicks();
@@ -64,15 +94,18 @@ int main(int /*argc*/, char* /*argv*/[]) {
                 frameCountStart = SDL_GetTicks();
             }
 
+            //delta time
             Uint64 now = SDL_GetTicksNS();
             double dt = (now - last) / 1'000'000'000.0;
             dt = std::min(dt, 0.1);
             last = now;
 
+            //HLAVNI SMYCKA
             processInput(window);
             update(static_cast<float>(dt));
-            render(window);
+            render(window, shader, vao);
         }
+        glDeleteBuffers(1, &vbo);
     } catch (const std::exception& e) {
         std::cerr << "Chyba: " << e.what() << "\n";
         return 1;
