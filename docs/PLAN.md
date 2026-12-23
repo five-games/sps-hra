@@ -88,13 +88,13 @@ Podklady: [Framebuffers](https://learnopengl.com/Advanced-OpenGL/Framebuffers), 
 
 **Milník** je mezicíl, kdy má hra umět něco konkrétního, co jde ukázat. Každý milník se skládá z týdenních plánů (`TYDEN-1.md`, `TYDEN-2.md` …) a ty z jednotlivých issues na GitHubu.
 
-| # | Milník | Obsah | Hotovo když |
-|---|---|---|---|
-| **M1** | **Bludiště** | Okno, herní smyčka, FPS kamera (myš + WASD), zdi postavené z PNG mapy, kolize se zdmi. | Dá se chodit po bludišti z PNG a neprojde se zdí. |
-| **M2** | **PS2 look** | Render do 320×240 + `GL_NEAREST`, textury, mlha, dithering, baterka (spotlight). | Screenshot vypadá jako PS2 hra. |
-| **M3** | **Vertical slice** | Celý příběh ve zkrácené verzi, **každý systém aspoň jednou**: park → šatna (baterka) → kabinet (zbraň) → omráčení → tělocvična → 1 patro s Jirkou Vyhořelým, 1 klíčem, 1 hádankou a 1 automatem → třída (ISIC) → klíče → útěk. Plus interakce, inventář, zdraví, peníze, checkpoint, UI, zvuky, menu, výhra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu (ambiciózní, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 7). |
-| **M4** | **Obsah** | Celá škola podle skutečnosti (všechna patra), **další učitelé** se schopnostmi, další hádanky a klíče, lepší textury, zvuky, „lekačky“, ladění obtížnosti. | Hra se dá dohrát od parku až po útěk. |
-| **M5** | **Release** | Windows build, stránka a upload na itch.io (nástroj [butler](https://itch.io/docs/butler/)). | Hru si může stáhnout kdokoli. |
+| # | Milník | Obsah | Hotovo když | Stav |
+|---|---|---|---|---|
+| **M1** | **Bludiště** | Okno, herní smyčka, FPS kamera (myš + WASD), zdi postavené z PNG mapy, kolize se zdmi. | Dá se chodit po bludišti z PNG a neprojde se zdí. | 🔨 rozpracované: základ hotový v [týdnu 1](TYDEN-1.md), kamera, mapa a kolize v [týdnu 2](TYDEN-2.md) |
+| **M2** | **PS2 look** | Render do 320×240 + `GL_NEAREST`, textury, mlha, dithering, baterka (spotlight). | Screenshot vypadá jako PS2 hra. | – |
+| **M3** | **Vertical slice** | Celý příběh ve zkrácené verzi, **každý systém aspoň jednou**: park → šatna (baterka) → kabinet (zbraň) → omráčení → tělocvična → 1 patro s Jirkou Vyhořelým, 1 klíčem, 1 hádankou a 1 automatem → třída (ISIC) → klíče → útěk. Plus interakce, inventář, zdraví, peníze, checkpoint, UI, zvuky, menu, výhra. | **Hra je hratelná od začátku do konce.** Cíl: **za 1–2 měsíce** od startu (ambiciózní, viz [GAMEPLAY.md](GAMEPLAY.md), kapitola 7). | – |
+| **M4** | **Obsah** | Celá škola podle skutečnosti (všechna patra), **další učitelé** se schopnostmi, další hádanky a klíče, lepší textury, zvuky, „lekačky“, ladění obtížnosti. | Hra se dá dohrát od parku až po útěk. | – |
+| **M5** | **Release** | Windows build, stránka a upload na itch.io (nástroj [butler](https://itch.io/docs/butler/)). | Hru si může stáhnout kdokoli. | – |
 
 > ⚠️ **Po M3 nepřidáváme žádné nové systémy.** Od té doby jen obsah, ladění a opravy chyb. Nápady na nové systémy se zapíšou do seznamu níže a počkají.
 
@@ -113,17 +113,16 @@ Nový nápad sem jen připište, nezačínejte ho programovat.
 
 ## 4. Struktura repozitáře
 
-```
-sps-hra/
-├── src/
-│   ├── engine/     # okno, renderer, shadery, vstup, čas: nic specifického pro tuhle hru
-│   └── game/       # hráč, učitelé, mapa, předměty, pravidla hry
-├── assets/         # mapy pater (PNG), textury, zvuky, shadery
-├── external/       # knihovny přibalené do repa (glad, stb_image, miniaudio …)
-├── docs/           # plán, návody, zdroje, osobní zápisky
-├── CMakeLists.txt  # popis buildu (issue #2)
-└── CMakePresets.json
-```
+| Cesta | Co v ní je |
+|---|---|
+| `src/engine/` | okno, renderer, shadery, vstup, čas: nic specifického pro tuhle hru |
+| `src/game/` | hráč, učitelé, mapa, předměty, pravidla hry |
+| `src/main.cpp` | vstupní bod a herní smyčka |
+| `assets/` | mapy pater (PNG), textury, zvuky, shadery |
+| `external/` | knihovny přibalené do repa (glad, stb_image, miniaudio …) |
+| `docs/` | plán, návody, zdroje, osobní zápisky |
+| `scripts/` | pomocné skripty (`install-deps.sh`) |
+| `CMakeLists.txt`, `CMakePresets.json` | popis buildu a presety `debug` / `release` |
 
 Pravidlo: `engine` nesmí includovat nic z `game`. Opačně to jde. Díky tomu zůstane engine obecný a herní logika se nebude míchat s kreslením. Podrobněji v [WORKFLOW.md](WORKFLOW.md), kapitola 4.
 
@@ -143,4 +142,4 @@ Krátké shrnutí. **Přesný postup krok za krokem (příkazy, review, merge) j
 6. **Zápisky**: co se kdo naučil, si zapíše do `docs/notes/` (viz [notes/README.md](notes/README.md)).
 7. **Nekopírovat kód naslepo.** Kód z tutoriálu je v pořádku, když mu rozumíš a umíš ho vysvětlit v review.
 
-Instalace: [SETUP.md](SETUP.md). Postup práce a pravidla kódu: [WORKFLOW.md](WORKFLOW.md). Týdenní plány: [TYDEN-1.md](TYDEN-1.md). Dokumentace a tutoriály: [ZDROJE.md](ZDROJE.md).
+Instalace: [SETUP.md](SETUP.md). Postup práce a pravidla kódu: [WORKFLOW.md](WORKFLOW.md). Týdenní plány: [TYDEN-1.md](TYDEN-1.md), [TYDEN-2.md](TYDEN-2.md). Dokumentace a tutoriály: [ZDROJE.md](ZDROJE.md).

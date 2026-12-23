@@ -31,6 +31,8 @@ Pojmy jako *překladač*, *linker* nebo *hlavičkový soubor* jsou vysvětlené 
 
 ## 2. Instalace balíčků
 
+> ⚡ **Rychlá cesta:** v naklonovaném repu (kapitola 3) stačí spustit `./scripts/install-deps.sh`. Skript nainstaluje přesně balíčky z tabulky výš a na konci ověří, že všechno funguje. Níž je stejný postup ručně, ať víš, co skript dělá.
+
 Celé to nainstaluje jeden příkaz. `sudo` znamená „spusť jako správce“, takže se tě zeptá na heslo. Při psaní hesla se nic nezobrazuje, to je normální.
 
 ```bash
@@ -121,9 +123,13 @@ Teď máš celý projekt u sebe ve složce `~/projekty/sps-hra`.
 
 Kód se dá psát v čemkoli, ale dobrý editor ti hodně pomůže: podtrhne chybu dřív, než spustíš build, napoví názvy funkcí a umí skočit na definici.
 
-### Doporučeno: VS Code + clangd
+Každý z nás používá jiný editor a obojí funguje. Důležité je jen, aby editor rozuměl našemu CMake projektu.
 
-Oba budeme používat **stejný editor**, abychom si mohli navzájem pomáhat.
+### Možnost A: CLion (Jonda)
+
+[**CLion**](https://www.jetbrains.com/clion/) od JetBrains je IDE pro C++, pro nekomerční použití zdarma. Projekt otevřeš přes `File → Open…` a výběr složky `sps-hra`. CLion pak sám načte `CMakePresets.json`, takže v něm uvidíš profily `debug` a `release`. Build, spuštění i debugger fungují bez další konfigurace.
+
+### Možnost B: VS Code + clangd
 
 **1. Instalace VS Code.** Microsoft má pro Fedoru oficiální balíčkový repozitář. Postupuj podle sekce *„RHEL, Fedora, and CentOS-based distributions“* v [oficiálním návodu](https://code.visualstudio.com/docs/setup/linux). Po přidání repozitáře se VS Code nainstaluje příkazem:
 
@@ -140,18 +146,15 @@ sudo dnf install --refresh code
 
 **3. Otevření projektu.** Ve VS Code `File → Open Folder…` a vyber složku `sps-hra` (celou, ne jen `src`).
 
-**4. Jak clangd ví, jak se projekt překládá?** CMake při buildu vytvoří soubor `compile_commands.json`, seznam všech souborů a přepínačů překladače. clangd ho hledá v nadřazených složkách a ve složce `build/` ([dokumentace](https://clangd.llvm.org/installation)). Naše presety ale budou stavět do `build/debug/`, proto bude v repu malý konfigurační soubor `.clangd`, který clangd řekne, kde hledat (řeší issue #2). Dokud jednou nesestavíš projekt, **bude clangd ukazovat chyby i tam, kde nejsou**. To je normální.
+**4. Jak clangd ví, jak se projekt překládá?** CMake při buildu vytvoří soubor `compile_commands.json`, seznam všech souborů a přepínačů překladače. clangd ho hledá v nadřazených složkách a ve složce `build/` ([dokumentace](https://clangd.llvm.org/installation)). Naše presety ale stavějí do `build/debug/`, proto je v repu malý konfigurační soubor `.clangd`, který clangd řekne, kde hledat (`CompilationDatabase: build/debug`). Dokud jednou nesestavíš projekt, **bude clangd ukazovat chyby i tam, kde nejsou**. To je normální.
 
-### Alternativy
+### Další možnosti
 
-- [**CLion**](https://www.jetbrains.com/clion/) od JetBrains je profesionální IDE pro C++, pro nekomerční použití zdarma. Umí CMake presety i debugger „z krabice“. Hodí se, pokud ti VS Code nesedí.
 - **Neovim / Vim + clangd** jen pro ty, kdo už Vim umí. Na učení C++ je lepší neřešit zároveň i učení editoru.
 
 ---
 
 ## 5. První build
-
-> ⏳ Tohle bude fungovat, až bude hotové issue **#2 (CMake + presety)**. Do té doby v repu není co sestavit.
 
 Build má dva kroky:
 
@@ -165,11 +168,15 @@ cmake --build --preset debug
 
 Konfiguraci stačí spustit jednou (a znovu, když se změní `CMakeLists.txt`). Build spouštíš po každé změně kódu a přeloží se jen to, co se změnilo.
 
-Přesný název výsledného programu a složky doplní issue #2. Spustí se zhruba takhle:
+Program se pak spustí takhle:
 
 ```bash
 ./build/debug/sps-hra
 ```
+
+Mělo by se otevřít okno s točícím se barevným trojúhelníkem a FPS v titulku. ESC hru ukončí. Release verze je stejně, jen s `release` místo `debug` (`./build/release/sps-hra`).
+
+> 🆕 **Přidal jsi nový `.cpp` soubor** (třeba `Camera.cpp`)? Musíš ho připsat do `add_executable` v `CMakeLists.txt`, jinak linker hlásí `undefined reference`. Po změně `CMakeLists.txt` stačí zase `cmake --build --preset debug`, CMake se přenastaví sám.
 
 Ve VS Code s CMake Tools: dole ve stavovém řádku vyber **preset `debug`** a pak `F7` (build) nebo `Shift+F5` (spustit bez debuggeru).
 
@@ -184,7 +191,9 @@ Ve VS Code s CMake Tools: dole ve stavovém řádku vyber **preset `debug`** a p
 
 ---
 
-## 6. glad (dělá se jednou, úkol pro Vítka v #2)
+## 6. glad (už hotové, jen pro případ přegenerování)
+
+glad je v repu od issue #2 a **nic s ním dělat nemusíš**. Tahle kapitola je tu pro případ, že bychom ho jednou potřebovali vygenerovat znovu (třeba s jiným rozšířením).
 
 **glad** je malý vygenerovaný kód, který po startu programu „najde“ všechny OpenGL funkce v ovladači grafické karty. Neinstaluje se přes `dnf`. Vygeneruje se na webu a výsledek se uloží přímo do repa:
 
@@ -207,7 +216,8 @@ Jak se glad používá společně se SDL, ukazuje [glad wiki – C](https://gith
 | CMake: totéž, ale s `"glm"` | Chybí `glm-devel`. | `sudo dnf install glm-devel` |
 | Linker: `cannot find … libasan` nebo podobné s `asan` | Chybí runtime AddressSanitizeru. | `sudo dnf install libasan` |
 | Program spadne s velkým výpisem `ERROR: AddressSanitizer: …` | **To není chyba setupu, to je chyba v kódu!** ASan ti právě ukázal, kde je. | Přečti první řádky výpisu: je tam typ chyby a soubor:řádek. Viz [ZDROJE.md](ZDROJE.md), sekce Kompilátor a ladění. |
-| Editor všude podtrhává `#include <SDL3/SDL.h>` | clangd ještě nemá `compile_commands.json`. | Jednou sestav projekt (krok 5) a restartuj VS Code. |
+| Editor všude podtrhává `#include <SDL3/SDL.h>` | clangd ještě nemá `compile_commands.json`. | Jednou sestav projekt (krok 5) a restartuj editor. |
+| Po zavření okna ASan vypíše `ERROR: LeakSanitizer: detected memory leaks` a program skončí s kódem 1 | Únik paměti **v ovladači grafiky**, ne v našem kódu (issue #18). | Ověř, že únik není náš: `./build/debug/sps-hra 2>&1 \| grep sps-hra/src`. Když nic nevypíše, je to ovladač. Celý stack trace: `ASAN_OPTIONS=fast_unwind_on_malloc=0 ./build/debug/sps-hra`. |
 | Nejde vytvořit OpenGL kontext | Grafika neumí 3.3, nebo chybí ovladač. | `glxinfo -B` a napiš do týmu. |
 | `git push` chce heslo | Git nepoužívá přihlášení z `gh`. | `gh auth setup-git` |
 

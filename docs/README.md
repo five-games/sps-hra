@@ -12,7 +12,8 @@ Jestli jsi úplný začátečník, nevadí. Dokumenty jsou psané tak, aby se da
 | 1b | [GAMEPLAY.md](GAMEPLAY.md) | **Herní design.** Příběh krok za krokem, postavy, mechaniky, artstyle, otevřené otázky. | Hned po PLAN.md. |
 | 2 | [SETUP.md](SETUP.md) | **Instalace.** Balíčky, git, GitHub, editor, první build. | Než začneš cokoli dělat. |
 | 3 | [WORKFLOW.md](WORKFLOW.md) | **Jak pracujeme.** Od issue přes branch a PR po merge, a jak psát kód. | Než začneš na první úloze. |
-| 4 | [TYDEN-1.md](TYDEN-1.md) | **Plán prvního týdne.** Co má kdo udělat a co se má naučit. | Na začátku týdne a průběžně. |
+| 4 | [TYDEN-2.md](TYDEN-2.md) | **Plán aktuálního týdne.** Co má kdo udělat a co se má naučit. | Na začátku týdne a průběžně. |
+| – | [TYDEN-1.md](TYDEN-1.md) | Plán a výsledek prvního týdne (hotovo). | Když chceš vědět, jak vznikl základ. |
 | – | [SLOVNICEK.md](SLOVNICEK.md) | Vysvětlení pojmů (překladač, VBO, PR, RAII…). | Kdykoli nevíš, co něco znamená. |
 | – | [ZDROJE.md](ZDROJE.md) | Ověřené odkazy na dokumentaci a tutoriály podle témat. | Když se něco učíš nebo hledáš. |
 | – | [notes/](notes/README.md) | Naše vlastní zápisky, co jsme se naučili. | Píšeš průběžně. |

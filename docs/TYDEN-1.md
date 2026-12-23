@@ -12,13 +12,15 @@ Milník na GitHubu: **Týden 1 – Základ**. Neznámé pojmy jsou ve [SLOVNICEK
 
 Týden je hotový, když platí **všechno** z tohoto:
 
-- [ ] Oba sestavíme projekt na čistém klonu **jedním příkazem** (CMake preset).
-- [ ] Spustí se okno s **OpenGL 3.3 core** kontextem a v něm se **točí barevný trojúhelník**.
-- [ ] Rychlost otáčení nezávisí na FPS (používá **delta time**).
-- [ ] **FPS** se ukazuje v titulku okna.
-- [ ] **ESC** ukončí hru čistě, bez pádu a bez chyb od AddressSanitizeru.
-- [ ] **Myš je zachycená** v okně (relative mouse mode).
-- [ ] **CI na PR je zelené.**
+- [x] Oba sestavíme projekt na čistém klonu **jedním příkazem** (CMake preset).
+- [x] Spustí se okno s **OpenGL 3.3 core** kontextem a v něm se **točí barevný trojúhelník**.
+- [x] Rychlost otáčení nezávisí na FPS (používá **delta time**).
+- [x] **FPS** se ukazuje v titulku okna.
+- [ ] **ESC** ukončí hru čistě, bez pádu a bez chyb od AddressSanitizeru. *Skoro: ASan po zavření hlásí únik paměti z ovladače grafiky, ne z našeho kódu. Řeší #18.*
+- [x] **Myš je zachycená** v okně (relative mouse mode).
+- [x] **CI na PR je zelené.**
+
+Výsledek týdne je na konci dokumentu.
 
 ---
 
@@ -57,15 +59,7 @@ Vítek začíná, protože **bez #2 nejde nic sestavit**. Pak dělá **review v�
 
 ### Pořadí (co na čem závisí)
 
-```
-#1 Kostra ─▶ #2 CMake ─┬─▶ #3 CI
-                       ├─▶ #4 Okno ─┬─▶ #5 Smyčka ─┬─▶ #6 Vstup
-                       │            │              │
-                       │            └─▶ #7 Shader ─┴─▶ #8 Trojúhelník
-                       └─▶ #9 Mapa z PNG
-```
-
-Šipka znamená „musí být hotové dřív“. Třeba #8 jde dělat, až jsou hotové **#5 i #7**.
+Sloupec **Čeká na** v tabulkách výš říká, co musí být hotové dřív. Třeba #8 jde dělat, až jsou hotové **#5 i #7**. Na GitHubu je to u každého issue vidět jako „Blocked by“.
 
 ---
 
@@ -111,13 +105,7 @@ Když v OpenGL vytvoříš shader program, grafická karta si ho pamatuje a dá 
 
 **RAII** to řeší: zabalíme to číslo do třídy `Shader`. **Konstruktor** program vytvoří, **destruktor** ho smaže. A destruktor C++ zavolá **vždycky automaticky**, když objekt zanikne. Nejde zapomenout.
 
-**Háček:** co když objekt `Shader` **zkopíruješ**?
-
-```
-Shader a  ─┐
-           ├──▶  program č. 3   ← obě kopie drží stejné číslo
-Shader b  ─┘
-```
+**Háček:** co když objekt `Shader` **zkopíruješ**? Pak máš dva objekty `a` a `b` a **oba drží stejné číslo programu**, třeba 3. Je to jako dva lidi s klíčkem od jedné šatní skříňky: každý si myslí, že je jeho.
 
 Když zanikne `b`, smaže program 3. Jenže `a` ho pořád používá a až zanikne, smaže ho **podruhé**. 💥 Proto:
 
@@ -162,3 +150,25 @@ Při kreslení pak stačí říct „použij tenhle VAO“ a nakreslit. VAO si p
 - Každý ukáže **jeden zápisek** z `docs/notes/` a vysvětlí ho tomu druhému.
 - Co nestihneme, přesuneme do týdne 2. To je v pořádku, plán je odhad, ne slib.
 - Napíšeme `docs/TYDEN-2.md`.
+
+---
+
+## 📊 Výsledek týdne (stav k 23. 12. 2026)
+
+| Issue | Co | Stav |
+|---|---|---|
+| #1, #2, #3 | Kostra repa, CMake + presety, CI | ✅ hotovo |
+| #12 | Skript `scripts/install-deps.sh` (navíc, nebylo v plánu) | ✅ hotovo |
+| #4 | Okno + OpenGL 3.3 core kontext | ✅ hotovo (PR #17) |
+| #5 | Herní smyčka, delta time, FPS v titulku | ✅ hotovo (PR #19, #20) |
+| #6 | Vstup: ESC, zachycená myš, WASD do konzole | ✅ hotovo (PR #22) |
+| #7 | Třída `Shader` | ✅ hotovo (PR #21) |
+| #8 | Barevný točící se trojúhelník | ✅ hotovo (PR #24) |
+| #9 | Mapa z PNG | ⏳ rozpracované, pokračuje v týdnu 2 |
+| #18 | Únik paměti z ovladače grafiky v ASan | ⏳ otevřené, pokračuje v týdnu 2 |
+
+**Co zůstalo po #8** (přesunuto do #26): chybí `glDeleteVertexArrays`, FPS a `dt` měří dvoje různé stopky a v `processInput` je zbytečná podmínka.
+
+**Zápisky z týdne 1:** [jonda-okno.md](notes/jonda-okno.md), [jonda-shadery.md](notes/jonda-shadery.md), [jonda-vbo-vao.md](notes/jonda-vbo-vao.md).
+
+Pokračování: **[TYDEN-2.md](TYDEN-2.md)**.

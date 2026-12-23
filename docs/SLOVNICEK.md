@@ -100,6 +100,22 @@ Vysvětlení slov, která se v projektu pořád opakují. Řazeno podle témat. 
 
 **Matice (4×4)**: Tabulka čísel, která umí posunout, otočit a zvětšit body. Kamera i rotace trojúhelníku jsou matice.
 
+**Model, view, projection (MVP)**: Tři matice, kterými projde každý vrchol. **Model** umístí objekt do světa, **view** posune svět podle kamery, **projection** udělá perspektivu (vzdálené je menší). Ve shaderu se násobí `projection * view * model * pozice`.
+
+**Perspektiva (perspektivní projekce)**: Vzdálené věci jsou menší, jako v reálném světě. Vytváří ji `glm::perspective` ze zorného úhlu, poměru stran okna a vzdáleností `near` a `far`.
+
+**Poměr stran (aspect ratio)**: Šířka okna děleno výškou (640 / 480). Bez něj v projekci je obraz roztažený.
+
+**Yaw a pitch**: Úhly natočení kamery. **Yaw** = doleva a doprava (vrtění hlavou „ne“), **pitch** = nahoru a dolů (kývání „ano“).
+
+**Normalizace vektoru**: Zkrácení nebo prodloužení vektoru na délku 1, směr zůstane stejný. Díky ní není chůze šikmo rychlejší (`glm::normalize`).
+
+**EBO (Element Buffer Object)**: Buffer s **indexy** vrcholů. Kostka má 8 rohů, ale 12 trojúhelníků. S indexy stačí každý roh uložit jednou a trojúhelníky jen říkají „vezmi vrchol 0, 1, 2“.
+
+**Mesh**: Hotový tvar připravený ke kreslení: VAO + VBO (+ EBO) pohromadě. U nás třída `engine::Mesh`.
+
+**Wireframe (drátový model)**: Kreslí se jen hrany trojúhelníků. Hodí se při ladění, je vidět, z čeho se scéna skládá (`glPolygonMode`).
+
 **Framebuffer**: Plocha, do které se kreslí. Normálně je to okno. Můžeme si ale vytvořit vlastní, malý (320×240), kreslit do něj a pak ho roztáhnout. Tak vznikne PS2 look.
 
 **Textura**: Obrázek nahraný na grafickou kartu a „nalepený“ na povrch (zeď, podlahu).
@@ -133,6 +149,10 @@ Vysvětlení slov, která se v projektu pořád opakují. Řazeno podle témat. 
 **Stavový automat (state machine)**: Objekt je vždy v jednom **stavu** (bloudí / slyší / pronásleduje / útočí) a podle událostí **přechází** do jiných. Takhle budou řízení učitelé (nepřátelé).
 
 **Kolize**: Zjištění, jestli do sebe dvě věci narazily (hráč a zeď). U mřížky stačí zjistit, jestli je cílové políčko zeď.
+
+**Klouzání po zdi (wall sliding)**: Když hráč jde šikmo do zdi, nezastaví se úplně, ale pokračuje podél ní. Dělá se tak, že se pohyb řeší po osách zvlášť.
+
+**Head bob**: Jemné houpání kamery nahoru a dolů při chůzi, aby pohyb působil jako kroky.
 
 **Vertical slice**: Malá, ale **kompletní** verze hry: všechny hlavní systémy fungují dohromady od začátku do konce, jen je málo obsahu.
 
