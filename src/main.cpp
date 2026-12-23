@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <exception>
 #include <glad/gl.h>
+#include <glm/ext/matrix_transform.hpp>
+#include <glm/ext/quaternion_trigonometric.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
 
 void addKey(std::string& text, const std::string& name) {
@@ -35,25 +38,61 @@ void processInput(engine::Window& window) {
     }
 }
 
-void update(float dt) {
-    // zatim nic - pohyb sveta
+void update(float dt, float& angle) {
+    angle += glm::radians(90.0f) * dt;
 }
 
-void render(engine::Window& window) {
+void render(engine::Window& window, const engine::Shader& shader, GLuint vao, float angle) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    shader.use();
+    glm::mat4 transform = glm::rotate(glm::mat4(1.0f), angle, glm::vec3(0.0f, 0.0f, 1.0f));
+    shader.setMat4("uTransform", transform);
+
+    glBindVertexArray(vao);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+
     window.swapBuffers();
 }
 
 int main(int /*argc*/, char* /*argv*/[]) {
     try {
-        engine::Window window("sps-hra", 640, 480);
+        engine::Window window( "sps-hra", 640, 480);
         window.setRelativeMouseMode(true);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
+
+        engine::Shader shader(ASSETS_DIR "/shaders/triangle.vert", ASSETS_DIR "/shaders/triangle.frag");
+
+        //cervenej trojuhelnik
+        const float vertices[] = {
+          -0.5f, -0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
+            0.0f, 0.5f, 0.0f,   0.0f, 0.0f, 1.0f
+        };
+
+        //--- sracky pro grafiku s trojuhelnikem---
+        GLuint vbo = 0;
+        glGenBuffers(1, &vbo);
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+        GLuint vao = 0;
+        glGenVertexArrays(1, &vao);
+        glBindVertexArray(vao);
+
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0); // argumenty -> "0": ktery vstup shaderu; "3": kolik cisel na vrchol x,y,z; "GL_FLOAT": typ tech cisel; "GL_FALSE": neprepocitavat
+        glEnableVertexAttribArray(0);
+
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+        glEnableVertexAttribArray(1);
+        //------
 
         int frameCount = 0;
         Uint64 frameCountStart = SDL_GetTicks();
 
         Uint64 last = SDL_GetTicksNS();
+
+        float angle = 0.0f;
 
         while (!window.shouldClose()) {
             frameCount = frameCount + 1;
@@ -64,15 +103,18 @@ int main(int /*argc*/, char* /*argv*/[]) {
                 frameCountStart = SDL_GetTicks();
             }
 
+            //delta time
             Uint64 now = SDL_GetTicksNS();
             double dt = (now - last) / 1'000'000'000.0;
             dt = std::min(dt, 0.1);
             last = now;
 
+            //HLAVNI SMYCKA
             processInput(window);
-            update(static_cast<float>(dt));
-            render(window);
+            update(static_cast<float>(dt), angle);
+            render(window, shader, vao, angle);
         }
+        glDeleteBuffers(1, &vbo);
     } catch (const std::exception& e) {
         std::cerr << "Chyba: " << e.what() << "\n";
         return 1;
