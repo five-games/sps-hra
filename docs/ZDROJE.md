@@ -1,6 +1,6 @@
 # Zdroje
 
-Ověřená dokumentace rozdělená podle témat. Každý odkaz byl při psaní (18. 12. 2026) otevřen a zkontrolován, že existuje a obsahuje to, co je u něj napsané. Přednost mají **primární zdroje**, tedy oficiální dokumentace knihoven a nástrojů. Tutoriály jsou doplněk.
+Ověřená dokumentace rozdělená podle témat. Každý odkaz byl při psaní (18. 12. 2026, doplňky k týdnu 2 23. 12. 2026) otevřen a zkontrolován, že existuje a obsahuje to, co je u něj napsané. Přednost mají **primární zdroje**, tedy oficiální dokumentace knihoven a nástrojů. Tutoriály jsou doplněk.
 
 Když najdeš dobrý zdroj, přidej ho sem přes PR. Napiš k němu jednou větou, k čemu je dobrý.
 
@@ -43,6 +43,8 @@ Hlavní zdroj je oficiální wiki [wiki.libsdl.org/SDL3](https://wiki.libsdl.org
 - [SDL_KeyboardEvent](https://wiki.libsdl.org/SDL3/SDL_KeyboardEvent): struktura události klávesnice (`key`, `scancode`, `repeat`…), z ní se pozná ESC.
 - [SDL_GetKeyboardState](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardState): aktuální stav všech kláves. Pro WASD pohyb je lepší než jednotlivé události.
 - [SDL_MouseMotionEvent](https://wiki.libsdl.org/SDL3/SDL_MouseMotionEvent): pohyb myši, `xrel` / `yrel` jsou relativní posuny pro FPS kameru.
+- [SDL_GetRelativeMouseState](https://wiki.libsdl.org/SDL3/SDL_GetRelativeMouseState): druhá cesta k pohybu myši, vrací součet posunů od posledního volání.
+- [SDL_Scancode](https://wiki.libsdl.org/SDL3/SDL_Scancode): seznam všech kláves (`SDL_SCANCODE_W`, `SDL_SCANCODE_LSHIFT`…) pro `SDL_GetKeyboardState`.
 - [SDL_SetWindowRelativeMouseMode](https://wiki.libsdl.org/SDL3/SDL_SetWindowRelativeMouseMode): zachycení a skrytí kurzoru, myš pak hlásí jen relativní pohyb.
 
 ### Čas
@@ -70,14 +72,21 @@ Hlavní zdroj je oficiální wiki [wiki.libsdl.org/SDL3](https://wiki.libsdl.org
 - [Hello Triangle](https://learnopengl.com/Getting-started/Hello-Triangle): grafická pipeline, VBO, VAO, vertex a fragment shader. **Klíčová kapitola týdne 1.**
 - [Shaders](https://learnopengl.com/Getting-started/Shaders): GLSL, uniformy, barvy na vrcholech a třída shaderu, která čte zdroják ze souboru.
 - [Transformations](https://learnopengl.com/Getting-started/Transformations): matice a rotace přes glm. Takhle roztočíme trojúhelník.
-- [Camera](https://learnopengl.com/Getting-started/Camera): FPS kamera ovládaná myší a WASD (milník M1).
+- [Coordinate Systems](https://learnopengl.com/Getting-started/Coordinate-Systems): matice model, view a projection, `glm::perspective` a první 3D kostka. **Klíčová kapitola týdne 2.**
+- [Camera](https://learnopengl.com/Getting-started/Camera): FPS kamera ovládaná myší a WASD, yaw a pitch, omezení pitch na 89° a rychlost krát `deltaTime` (milník M1).
 - [Debugging](https://learnopengl.com/In-Practice/Debugging): `glGetError` a debug output, když se nic nevykreslí a nevíš proč.
 - [Depth testing](https://learnopengl.com/Advanced-OpenGL/Depth-testing): z-buffer, aby se vzdálené zdi nekreslily přes bližší (M1).
+- [Mesh](https://learnopengl.com/Model-Loading/Mesh): třída `Mesh`, která drží VAO, VBO a EBO pohromadě. Vzor pro naši RAII třídu.
+- [Collision detection](https://learnopengl.com/In-Practice/2D-Game/Collisions/Collision-detection): kolize AABB s AABB a kruhu s AABB. Shora je naše bludiště 2D, takže matematika sedí.
 
 ### Oficiální reference (Khronos)
 
 - [OpenGL 4 Reference Pages](https://registry.khronos.org/OpenGL-Refpages/gl4/): oficiální popis každé OpenGL funkce. U každé je uvedeno, od jaké verze existuje.
 - [glGenVertexArrays](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glGenVertexArrays.xhtml) / [glBindVertexArray](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBindVertexArray.xhtml): vytvoření a aktivace VAO.
+- [glDeleteVertexArrays](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDeleteVertexArrays.xhtml): smazání VAO. Nula a nepoužitá jména se tiše ignorují.
+- [glDrawElements](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElements.xhtml): kreslení s indexy (EBO), takže sdílené vrcholy stačí uložit jednou.
+- [glEnable](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnable.xhtml): zapínání funkcí OpenGL, pro nás hlavně `GL_DEPTH_TEST`.
+- [glPolygonMode](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glPolygonMode.xhtml): `GL_LINE` kreslí jen hrany trojúhelníků (wireframe), `GL_FILL` zase plné.
 - [glBufferData](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glBufferData.xhtml): nahrání dat vrcholů do VBO.
 - [glVertexAttribPointer](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribPointer.xhtml): popis formátu vrcholů (`size`, `stride`, `offset`), který si zapamatuje VAO.
 - [glCompileShader](https://registry.khronos.org/OpenGL-Refpages/gl4/html/glCompileShader.xhtml): kompilace shaderu.
@@ -119,6 +128,9 @@ Hlavní zdroj je oficiální wiki [wiki.libsdl.org/SDL3](https://wiki.libsdl.org
 - [Header files](https://www.learncpp.com/cpp-tutorial/header-files/): proč máme `.h` a `.cpp` a co do kterého patří.
 - [Header guards](https://www.learncpp.com/cpp-tutorial/header-guards/): proč hlavička začíná `#pragma once`.
 - [Introduction to smart pointers and move semantics](https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/): srozumitelný úvod do přesunu a chytrých ukazatelů.
+- [Move constructors and move assignment](https://www.learncpp.com/cpp-tutorial/move-constructors-and-move-assignment/): jak napsat move konstruktor a move přiřazení, krok za krokem.
+- [std::move](https://www.learncpp.com/cpp-tutorial/stdmove/): kdy a proč psát `std::move`.
+- [Introduction to std::vector and list constructors](https://www.learncpp.com/cpp-tutorial/introduction-to-stdvector-and-list-constructors/): `std::vector`, pole, které umí růst. Do něj skládáme vrcholy a políčka mapy.
 
 ### Reference (cppreference.com)
 
@@ -131,6 +143,9 @@ Cppreference je **přesná, ale stručná** reference, něco jako slovník. Na u
 - [std::move](https://en.cppreference.com/w/cpp/utility/move): co `std::move` doopravdy dělá (nic nepřesouvá, jen přetypuje na rvalue).
 - [std::exchange](https://en.cppreference.com/w/cpp/utility/exchange): šikovný pomocník pro move konstruktory („vezmi hodnotu a nahraď ji nulou“).
 - [std::unique_ptr](https://en.cppreference.com/w/cpp/memory/unique_ptr): chytrý ukazatel s výhradním vlastnictvím. Hodí se pro SDL objekty s vlastním deleterem.
+- [std::vector](https://en.cppreference.com/w/cpp/container/vector): reference ke `std::vector` (`push_back`, `size`, `data` pro `glBufferData`).
+- [std::sin](https://en.cppreference.com/w/cpp/numeric/math/sin): sinus v radiánech, např. pro houpání kamery.
+- [std::fmod](https://en.cppreference.com/w/cpp/numeric/math/fmod): zbytek po dělení pro desetinná čísla. Výsledek má znaménko prvního čísla.
 - [std::basic_ifstream](https://en.cppreference.com/w/cpp/io/basic_ifstream): čtení souborů, např. zdrojáků shaderů.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines): doporučení od autorů C++. Pro nás hlavně pravidla **C.20** (rule of zero: „když nemusíš definovat speciální funkce, nedefinuj je“) a **C.21** (rule of five: „když definuješ nebo smažeš jednu, definuj nebo smaž všechny“).
 
@@ -185,6 +200,7 @@ Cppreference je **přesná, ale stručná** reference, něco jako slovník. Na u
 - [AddressSanitizer – Clang](https://clang.llvm.org/docs/AddressSanitizer.html): co ASan odhalí (use-after-free, přetečení bufferu, double free…) a jak ho zapnout.
 - [GCC – Instrumentation Options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html): popis `-fsanitize=address` a dalších sanitizerů v GCC.
 - [google/sanitizers wiki – AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer): wiki autorů ASan s ukázkami chybových výpisů a jak je číst.
+- [google/sanitizers wiki – LeakSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizerLeakSanitizer): hlídání úniků paměti a soubor s výjimkami (`leak:<vzor>`, `LSAN_OPTIONS=suppressions=…`), viz issue #18.
 - [Debugging with GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/): oficiální manuál debuggeru gdb (breakpointy, krokování, výpis proměnných).
 - [GCC – Warning Options](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html): co přesně zapínají `-Wall` a `-Wextra`.
 - [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html): nástroj na automatické formátování kódu.
@@ -235,6 +251,12 @@ Cppreference je **přesná, ale stručná** reference, něco jako slovník. Na u
 
 - [SDL3-devel na packages.fedoraproject.org](https://packages.fedoraproject.org/pkgs/SDL3/SDL3-devel/): informace o balíčku SDL3-devel pro jednotlivé verze Fedory.
 - [DNF – Fedora Quick Docs](https://docs.fedoraproject.org/en-US/quick-docs/dnf/): základy správce balíčků `dnf`.
+
+---
+
+## Kreslení map a grafiky
+
+- [GIMP – Pencil](https://docs.gimp.org/3.0/en/gimp-tool-pencil.html): tužka v GIMPu kreslí ostré pixely bez vyhlazování. Pro mapy z PNG nutnost, štětec by vytvořil barvy, které mapa nezná.
 
 ---
 

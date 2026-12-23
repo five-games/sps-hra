@@ -17,6 +17,19 @@ Například:
 - `vitek-cmake-presety.md`
 - `vitek-asan.md`
 
+Všechny zápisky jsou přímo v `docs/notes/`, bez podsložek. Díky jménu na začátku je hned vidět, čí zápisek to je.
+
+Nápady na hru, které ještě nejsou v [GAMEPLAY.md](../GAMEPLAY.md), si můžeš psát do `jmeno-napady.md`. Až se na nich domluvíme, přesunou se do GAMEPLAY.md.
+
+## Co tu už je
+
+| Zápisek | O čem |
+|---|---|
+| [jonda-okno.md](jonda-okno.md) | `engine::Window`: SDL3, OpenGL kontext, glad, pořadí kroků (#4) |
+| [jonda-shadery.md](jonda-shadery.md) | Jak používat třídu `engine::Shader` (#7) |
+| [jonda-vbo-vao.md](jonda-vbo-vao.md) | VBO, VAO, stride, offset, barvy vrcholů (#8) |
+| [jonda-napady.md](jonda-napady.md) | Nápady na hru k probrání |
+
 ## Co do zápisku dát
 
 - **O co jde**, jednou dvěma větami.
