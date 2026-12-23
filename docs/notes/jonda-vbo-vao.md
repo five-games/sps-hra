@@ -251,7 +251,7 @@ glDeleteBuffers(1, &vbo);
 | Příznak | Příčina |
 |---|---|
 | prázdné okno, žádná chyba | chybí `setMat4` (nulová matice), chybí `glEnableVertexAttribArray`, nebo `render` volá starou verzi |
-| `Chyba: Nejde otevrit soubor: assets/...` | hra se nespouští z kořene repa |
+| `Chyba: Nejde otevrit soubor: .../assets/...` | špatná cesta nebo jméno shaderu (cesty se skládají přes `ASSETS_DIR` z `CMakeLists.txt`) |
 | trojúhelník černý nebo divných barev | špatná location, stride nebo offset u barvy |
 | `error: too few arguments to function 'render'` | změnila se hlavička, ale ne volání |
 | `error: use of deleted function ...Shader...` | shader se předává bez `&`, tedy kopírováním |
