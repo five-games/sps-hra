@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <exception>
 #include <glad/gl.h>
+#include <glm/ext/matrix_transform.hpp>
+#include <glm/ext/quaternion_trigonometric.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
 
 void addKey(std::string& text, const std::string& name) {
@@ -35,15 +38,16 @@ void processInput(engine::Window& window) {
     }
 }
 
-void update(float dt) {
-    // zatim nic - pohyb sveta
+void update(float dt, float& angle) {
+    angle += glm::radians(90.0f) * dt;
 }
 
-void render(engine::Window& window, const engine::Shader& shader, GLuint vao) {
+void render(engine::Window& window, const engine::Shader& shader, GLuint vao, float angle) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     shader.use();
-    shader.setMat4("uTransform", glm::mat4(1.0f));
+    glm::mat4 transform = glm::rotate(glm::mat4(1.0f), angle, glm::vec3(0.0f, 0.0f, 1.0f));
+    shader.setMat4("uTransform", transform);
 
     glBindVertexArray(vao);
     glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -53,11 +57,11 @@ void render(engine::Window& window, const engine::Shader& shader, GLuint vao) {
 
 int main(int /*argc*/, char* /*argv*/[]) {
     try {
-        engine::Window window("sps-hra", 640, 480);
+        engine::Window window( "sps-hra", 640, 480);
         window.setRelativeMouseMode(true);
         glClearColor(0.05f, 0.05f, 0.12f, 1.0f);
 
-        engine::Shader shader("assets/shaders/triangle.vert", "assets/shaders/triangle.frag");
+        engine::Shader shader(ASSETS_DIR "/shaders/triangle.vert", ASSETS_DIR "/shaders/triangle.frag");
 
         //cervenej trojuhelnik
         const float vertices[] = {
@@ -88,6 +92,8 @@ int main(int /*argc*/, char* /*argv*/[]) {
 
         Uint64 last = SDL_GetTicksNS();
 
+        float angle = 0.0f;
+
         while (!window.shouldClose()) {
             frameCount = frameCount + 1;
 
@@ -105,8 +111,8 @@ int main(int /*argc*/, char* /*argv*/[]) {
 
             //HLAVNI SMYCKA
             processInput(window);
-            update(static_cast<float>(dt));
-            render(window, shader, vao);
+            update(static_cast<float>(dt), angle);
+            render(window, shader, vao, angle);
         }
         glDeleteBuffers(1, &vbo);
     } catch (const std::exception& e) {

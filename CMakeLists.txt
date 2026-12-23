@@ -19,6 +19,8 @@ add_executable(sps-hra src/main.cpp src/engine/Window.cpp
 target_include_directories(sps-hra PRIVATE src)
 target_compile_features(sps-hra PRIVATE cxx_std_20)
 set_target_properties(sps-hra PROPERTIES CXX_EXTENSIONS OFF)
+# Absolutní cesta k assets/, aby hra šla spustit z libovolné složky
+target_compile_definitions(sps-hra PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/assets")
 target_link_libraries(sps-hra PRIVATE SDL3::SDL3 glm::glm glad)
 
 # Varování jen pro náš kód, ne pro glad
